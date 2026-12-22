@@ -1,0 +1,8 @@
+HAMRO BAZAR – EMAIL OTP SIGNUP
+
+यो सुविधा इमेल OTP का लागि हो, SMS OTP का लागि होइन।
+Supabase Auth Email Template मा {{ .Token }} प्रयोग गरी signup OTP देखाउनुहोस्।
+Supabase Auth OTP expiry = 600 seconds (10 minutes) राख्नुहोस्।
+Signup confirmation email मा {{ .ConfirmationURL }} प्रयोग भए OTP को सट्टा link आउन सक्छ।
+OTP email delivery का लागि Supabase project मा काम गर्ने SMTP/email provider आवश्यक हुन्छ।
+१० मिनेटको म्याद Supabase Auth setting बाट लागू हुन्छ; ZIP को frontend timer нь सुरक्षा नियन्त्रण होइन।

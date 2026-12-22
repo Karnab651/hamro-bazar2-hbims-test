@@ -1,0 +1,16 @@
+HAMRO BAZAR – MOBILE OTP PASSWORD RESET STATUS
+
+महत्त्वपूर्ण: यस ZIP मा हालको Supabase Auth पासवर्ड रिकभरी इमेलबाट चल्ने पुरानो प्रणाली सुरक्षित राखिएको छ। मोबाइल SMS OTP लाई पूर्ण रूपमा सक्रिय गरिएको छैन।
+
+किन आवश्यक छ:
+- हालको customer/admin खाताहरू email + password Supabase Auth मा छन्।
+- प्रोफाइलमा मोबाइल नम्बर राखिएको हुनु मात्र SMS OTP पठाउन पर्याप्त हुँदैन।
+- OTP SMS पठाउन प्रमाणित SMS provider (जस्तै Twilio वा नेपालमा उपलब्ध SMS Gateway), credentials, Supabase Edge Function र server-side OTP verification आवश्यक हुन्छ।
+- गोप्य SMS API key-हरू index.html वा ZIP को public frontend मा राख्नु असुरक्षित हुन्छ।
+
+SMS OTP सक्रिय गर्न आवश्यक जानकारी:
+1. प्रयोग गर्न चाहेको SMS Gateway/provider को नाम।
+2. त्यस provider बाट प्राप्त API credentials / sender ID (यी गोप्य विवरणहरू सार्वजनिक ZIP वा HTML मा नराख्नुहोस्; Supabase Secrets मा मात्र राखिन्छ)।
+3. ग्राहक र Admin का मोबाइल नम्बरहरू country code सहित verify गर्ने नीति।
+
+यस चरणमा कुनै SMS पठाइएको वा मोबाइल OTP reset सक्रिय भएको दाबी गरिएको छैन। Provider credentials र server-side function configure नगरी यसलाई live बनाउनु हुँदैन। पुरानो email recovery भने यथावत् छ।
